@@ -1,0 +1,62 @@
+PENDING b''
+CLEAR b'\r\r\nGO>\r\r\n'
+[0.00s]
+=== 'lnbh23' (65 bytes)
+
+LNB output set to 18 V<CR>
+ Tone output is turned off<CR>
+<CR>
+GO><CR>
+
+[0.00s]
+=== 'i2cmax' (116 bytes)
+
+First paramter is 'r' or 'w'. Next is 'ndiv', 'fdiv', 'cpwidth', 'cplin'. If 'w', third is value (dec).
+<CR>
+GO><CR>
+
+[0.01s]
+=== 'tune' (419 bytes)
+
+Usage: tune <channel freq in MHz> <SR in kbits/s> <encoding standard> <polarization>
+    Standard options: 2 = DVB-S
+                      3 = DVB-S2
+                      6 = DSS
+    Polarity        : 0 = Horizontal/Even/Left/18V
+                      1 = Vertical/Odd/Right/13V
+                      2 = Horizontal/Odd/Right/13V with tone
+                      3 = Vertical/Odd/Right/13V with tone
+<CR>
+GO><CR>
+
+[0.00s]
+=== 'ir' (59 bytes)
+
+Please specify device <address> and <register>
+<CR>
+GO><CR>
+
+[0.01s]
+=== 'nvramread' (659 bytes)
+
+Printing current config data from RAM:<CR>
+satelliteConfig             = 1
+elevCalibLowAngle           = 26.399999
+elevCalibHighAngle          = 44.599998
+storedLocation[0].azimuth   = 11744
+storedLocation[0].elevation = 879
+storedLocation[0].data      = 0
+storedLocation[1].azimuth   = 11982
+storedLocation[1].elevation = 862
+storedLocation[1].data      = 1
+storedLocation[2].azimuth   = 8209
+storedLocation[2].elevation = 1015
+storedLocation[2].data      = 1
+storedLocation[3].azimuth   = 3800
+storedLocation[3].elevation = 1000
+storedLocation[3].data      = 1
+locationLat                 = 1000
+locationLong                = 1000
+<CR>
+GO><CR>
+

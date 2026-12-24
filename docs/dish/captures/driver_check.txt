@@ -1,0 +1,20 @@
+# Driver check on the dish, run on a Pi Zero (ARMv6) with Python 3.13 and pyserial 3.5.
+# read_az = "adctest 1", RF = "adctest 2", read_el = "elev" after 0.2 s of silence,
+# repeated until three successive samples agree. Moves: azimuth 82 -> 90 -> 82 deg.
+connected True
+version Version(firmware='perosa.h 648 2013-03-24 15:22:28Z rudrava', cpld=2)
+read_el at rest, first: 32.22 deg in 0.84 s
+read_el at rest, second: 32.22 deg in 0.63 s
+az 82.04 rf 2147 lnb (18, False)
+azimuth and RF pair, 100 times: median 39.1 ms, p95 40.9 ms, max 50.2 ms, CPU 85 %
+read_el straight after polling: 32.22 deg in 0.63 s
+move_az 90 (90, 11451)
+  (s, deg, rf) [(0.0, 81.82, 2147), (0.12, 81.93, 2147), (0.24, 82.92, 2147), (0.36, 84.68, 2145), (0.48, 86.11, 2143), (0.6, 87.21, 2142), (0.72, 88.2, 2141), (0.84, 88.64, 2141), (0.96, 88.86, 2142), (1.08, 89.19, 2141), (1.2, 89.3, 2142), (1.32, 89.52, 2140), (1.44, 89.74, 2141)] end (1.48, 89.52, 2143)
+  settled -0.26 deg from 90
+move_az 82 (82, 11741)
+  (s, deg, rf) [(0.0, 89.63, 2141), (0.13, 89.74, 2141), (0.25, 89.19, 2142), (0.37, 87.1, 2142), (0.49, 85.56, 2143), (0.61, 84.24, 2145), (0.73, 83.25, 2146), (0.84, 82.81, 2145), (0.96, 82.37, 2145), (1.09, 82.26, 2145)] end (1.17, 81.93, 2147)
+  settled -0.18 deg from 82
+final az 81.82 el 31.98 lnb (18, False)
+longest wait for an echo 6.0 ms of 3189
+OK
+exit 0

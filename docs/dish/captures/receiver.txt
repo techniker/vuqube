@@ -1,0 +1,38 @@
+1.07 pos start az=11748 el=(912, ' ', 33.19)..(890, ' ', 31.86) flag={' '}
+MAX2112 only: 96 = 0x60 (7-bit), 192 = 0xC0 (8-bit)
+1.08 'ir 96 0'
+   +2.00 b'\r\nRead failed\r\n\r\r\nGO>\r\r\n'
+3.16 'ir 192 0'
+   +2.00 b'\r\nRead failed\r\n\r\r\nGO>\r\r\n'
+5.23 'ir 0x60 0'
+   +2.00 b'\r\nRead failed\r\n\r\r\nGO>\r\r\n'
+7.31 'ir 0xC0 0'
+   +2.00 b'\r\nRead failed\r\n\r\r\nGO>\r\r\n'
+9.39 'i2cmax r ndiv'
+   +2.00 b'\r\nI2C read failed\r\nN-Divider = 0x0000\r\n\r\r\nGO>\r\r\n'
+12.51 pos end az=11744 el=(939, ' ', 34.83)..(890, ' ', 31.86) flag={' '}
+12.51 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+0.01 'tune 1612 22000 2 0' [0.09s] '\r\nTuning freq 1612 at 22000 kbits/sec with DVB-S...\r\n\r\r\nGO>\r\r\n'
+0.11 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+   rf 2149..2151 mean 2149.4
+1.01 'tune 1612 22000 2 1' [0.05s] '\r\nTuning freq 1612 at 22000 kbits/sec with DVB-S...\r\n\r\r\nGO>\r\r\n'
+1.06 'lnbh23' [0.02s] '\r\nLNB output set to 13 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+   rf 2149..2176 mean 2157.6
+1.96 'tune 1612 22000 2 2' [0.05s] '\r\nTuning freq 1612 at 22000 kbits/sec with DVB-S...\r\n\r\r\nGO>\r\r\n'
+2.01 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned on\r\r\n\r\r\nGO>\r\r\n'
+   rf 2137..2151 mean 2145.4
+2.91 'tune 1612 22000 2 3' [0.05s] '\r\nTuning freq 1612 at 22000 kbits/sec with DVB-S...\r\n\r\r\nGO>\r\r\n'
+2.96 'lnbh23' [0.02s] '\r\nLNB output set to 13 V\r\r\n Tone output is turned on\r\r\n\r\r\nGO>\r\r\n'
+   rf 2148..2151 mean 2149.5
+3.85 'tune 1100 20000 6 0' [0.09s] '\r\nTuning freq 1100 at 20000 kbits/sec with DSS...\r\n\r\r\nGO>\r\r\n'
+3.95 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+   rf 2149..2151 mean 2149.7
+4.84 'bs 1200 1240 40000 20000 30000' [0.06s] '\r\n++Set_LPF() limiting frequency to 40MHz\r\r\n\r\r\nGO>\r\r\n'
+4.93 'i2cmax r ndiv'
+   +2.00 b'\r\nI2C read failed\r\nN-Divider = 0x0000\r\n\r\r\nGO>\r\r\n'
+7.01 'i2cmax r fdiv'
+   +2.00 b'\r\nI2C read failed\r\nF-Divider = 0x0000\r\n\r\r\nGO>\r\r\n'
+9.07 'bsend' [0.06s] '\r\n\r\r\nGO>\r\r\n'
+9.13 'lnbh23 8' [0.02s] '\r\n\r\r\nGO>\r\r\n'
+9.16 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+10.24 pos end az=11748 el=(931, ' ', 34.35)..(891, ' ', 31.92) flag={' '}

@@ -1,0 +1,46 @@
+1.07 pos start az=11748 el=(907, ' ', 32.89)..(890, ' ', 31.86) flag={' '}
+1.07 'bsnc' ERROR no b'GO>' within 12 s, got b'\r\n'
+  after CR also no b'GO>' within 5 s, got b''
+18.10 'adctest 1' ERROR no b'a' within 2 s, got b''
+  after CR also no b'GO>' within 5 s, got b''
+Traceback (most recent call last):
+  File "<stdin>", line 127, in <module>
+  File "<stdin>", line 114, in pos
+  File "<stdin>", line 109, in az
+  File "<stdin>", line 108, in adc
+IndexError: list index out of range
+crw-rw---- 1 root dialout 166, 0 Dec 22 00:53 /dev/ttyACM0
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 214b:7260 Huasheng Electronics USB2.0 HUB
+Bus 001 Device 007: ID 04d8:000a Microchip Technology, Inc. CDC RS-232 Emulation Demo
+passive 5s b''
+CR -> b'\r\r\nGO>\r\r\n'
+CR -> b'\r\r\nGO>\r\r\n'
+CR -> b'\r\r\nGO>\r\r\n'
+CR -> b'\r\r\nGO>\r\r\n'
+1.07 pos start az=11740 el=(907, ' ', 32.89)..(891, ' ', 31.92) flag={' '}
+1.08 'bsend'
+   +0.04 b'\r\n\r\r\nGO>\r\r\n'
+2.24 pos after bsend az=11748 el=(921, ' ', 33.74)..(890, ' ', 31.86) flag={' '}
+2.24 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+2.26 'bs'
+   +0.00 b'\r\nUsage: bs <MinRF_MHz> <MaxRF_MHz> <SawBW_kHz> <MinSR_BaudKSPS> <MaxSR_BaudKSPS>\r\n\r\r\nGO>\r\r\n'
+3.38 pos after bs az=11744 el=(903, ' ', 32.65)..(891, ' ', 31.92) flag={' '}
+3.38 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+1.07 pos start az=11744 el=(917, ' ', 33.5)..(890, ' ', 31.86) flag={' '}
+1.11 'bs 1200 1240 40000 20000 30000'
+   +0.19 b'\r\n++Set_LPF() limiting frequency to 40MHz\r\r\n\r\r\nGO>\r\r\n'
+2.41 pos after bs az=11744 el=(935, ' ', 34.59)..(890, ' ', 31.86) flag={' '}
+2.41 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+0.06 'bs 1200 1240 40000 20000 30000'
+   +0.01 b'\r\n++Set_LPF() limiting frequency to 40MHz\r\r\n\r\r\nGO>\r\r\n'
+0.14 'bsnc'
+   +0.00 b'\r\n'
+   +30.00 b'\r\nNo more channels\r\n\r\r\nGO>\r\r\n'
+30.21 'bsnc'
+   +0.00 b'\r\n'
+   +30.00 b'\r\nNo more channels\r\n\r\r\nGO>\r\r\n'
+60.28 'bsend'
+   +0.04 b'\r\n\r\r\nGO>\r\r\n'
+61.44 pos end az=11740 el=(922, ' ', 33.8)..(893, ' ', 32.04) flag={' '}
+61.44 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'

@@ -1,0 +1,128 @@
+PENDING b''
+CLEAR b'\r\r\nGO>\r\r\n'
+=== 'ver' (82 bytes)
+
+Firmware: $Id: perosa.h 648 2013-03-24 15:22:28Z rudrava $<CR>
+CPLD: 2<CR>
+<CR>
+GO><CR>
+
+=== 'help azim' (2006 bytes)
+
+<CR>
+                 help    Prints this command list<CR>
+                  ver    Prints console version number<CR>
+                 elev    Raise / lower dish to target elevation<CR>
+               elevmt    Raise / lower dish to target elevation, and maintain<CR>
+            elevwatch    Monitor the reported elevation<CR>
+              elangle    Move to given elevation angle<CR>
+                 azim    Rotate dish to target heading<CR>
+            azimwatch    Monitor the reported heading<CR>
+                reset    Reset the system<CR>
+                  cal    Calibrate tilt sensor<CR>
+              rfwatch    Monitor reported rf signal strength<CR>
+                 scan    Starts or stops a scan for RF at current elevation<CR>
+              elnudge    Nudge the elevation up or down by approx 0.2 deg<CR>
+              aznudge    Nudge the azimuth motor clockwise or counterclockwise by approx 0.2 deg<CR>
+                  gps    Store terrestrial location<CR>
+                  loc    Move to stored location (0 to 2)<CR>
+              azangle    Move to given azimuth angle<CR>
+                   ir    Read from an I2C device+register<CR>
+                   iw    Write to an I2C device+register<CR>
+           nvramwrite    Writes and prints NVRAM contents.<CR>
+            nvramread    Reads and prints NVRAM contents.<CR>
+              spitest    Reads/writes CPLD over SPI, prints results.<CR>
+              adctest    Reads a given channel (0,1,2,3) over SPI from MCP3204 ADC, prints results.<CR>
+               i2cmax    Reads/writes values to MAX2112 chip.<CR>
+                 tune    Attempts to tune in a specified transponder/data rate/standard.<CR>
+               lnbh23    Debug control over LNBH23 power supply.<CR>
+                   bs    Exceute blind scan function.<CR>
+                 bsnc    After bs command, bsnc finds next channel<CR>
+                bsend    End blind scan function.<CR>
+             dsqdebug    Show or hide diseqc debug stream<CR>
+                   lc    Perform location calculation<CR>
+<CR>
+<CR>
+GO><CR>
+
+=== 'help nvramwrite' (2006 bytes)
+
+<CR>
+                 help    Prints this command list<CR>
+                  ver    Prints console version number<CR>
+                 elev    Raise / lower dish to target elevation<CR>
+               elevmt    Raise / lower dish to target elevation, and maintain<CR>
+            elevwatch    Monitor the reported elevation<CR>
+              elangle    Move to given elevation angle<CR>
+                 azim    Rotate dish to target heading<CR>
+            azimwatch    Monitor the reported heading<CR>
+                reset    Reset the system<CR>
+                  cal    Calibrate tilt sensor<CR>
+              rfwatch    Monitor reported rf signal strength<CR>
+                 scan    Starts or stops a scan for RF at current elevation<CR>
+              elnudge    Nudge the elevation up or down by approx 0.2 deg<CR>
+              aznudge    Nudge the azimuth motor clockwise or counterclockwise by approx 0.2 deg<CR>
+                  gps    Store terrestrial location<CR>
+                  loc    Move to stored location (0 to 2)<CR>
+              azangle    Move to given azimuth angle<CR>
+                   ir    Read from an I2C device+register<CR>
+                   iw    Write to an I2C device+register<CR>
+           nvramwrite    Writes and prints NVRAM contents.<CR>
+            nvramread    Reads and prints NVRAM contents.<CR>
+              spitest    Reads/writes CPLD over SPI, prints results.<CR>
+              adctest    Reads a given channel (0,1,2,3) over SPI from MCP3204 ADC, prints results.<CR>
+               i2cmax    Reads/writes values to MAX2112 chip.<CR>
+                 tune    Attempts to tune in a specified transponder/data rate/standard.<CR>
+               lnbh23    Debug control over LNBH23 power supply.<CR>
+                   bs    Exceute blind scan function.<CR>
+                 bsnc    After bs command, bsnc finds next channel<CR>
+                bsend    End blind scan function.<CR>
+             dsqdebug    Show or hide diseqc debug stream<CR>
+                   lc    Perform location calculation<CR>
+<CR>
+<CR>
+GO><CR>
+
+=== 'nvramread' (659 bytes)
+
+Printing current config data from RAM:<CR>
+satelliteConfig             = 1
+elevCalibLowAngle           = 26.399999
+elevCalibHighAngle          = 44.599998
+storedLocation[0].azimuth   = 11744
+storedLocation[0].elevation = 879
+storedLocation[0].data      = 0
+storedLocation[1].azimuth   = 11982
+storedLocation[1].elevation = 862
+storedLocation[1].data      = 1
+storedLocation[2].azimuth   = 8209
+storedLocation[2].elevation = 1015
+storedLocation[2].data      = 1
+storedLocation[3].azimuth   = 3800
+storedLocation[3].elevation = 1000
+storedLocation[3].data      = 1
+locationLat                 = 1000
+locationLong                = 1000
+<CR>
+GO><CR>
+
+=== 'rfwatch 1' (218 bytes)
+
+Current rfss:           [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2152 [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2152 [5D2152 <CR>
+<CR>
+GO><CR>
+
+=== 'azimwatch 1' (584 bytes)
+
+Current azimuth:                    [19D11746 [ ] {082 deg}[19D11745 [ ] {082 deg}[19D11745 [ ] {082 deg}[19D11744 [ ] {082 deg}[19D11745 [ ] {082 deg}[19D11746 [ ] {082 deg}[19D11745 [ ] {082 deg}[19D11745 [ ] {082 deg}[19D11746 [ ] {082 deg}[19D11746 [ ] {082 deg}[19D11746 [ ] {082 deg}[19D11745 [ ] {082 deg}[19D11744 [ ] {082 deg}[19D11746 [ ] {082 deg}[19D11745 [ ] {082 deg}[19D11745 [ ] {082 deg}[19D11745 [ ] {082 deg}[19D11745 [ ] {082 deg}[19D11745 [ ] {082 deg}[19D11746 [ ] {082 deg}<CR>
+Average: 11745.25, SD: 0.64, Max: 11746, Min: 11744<CR>
+<CR>
+GO><CR>
+
+=== 'elevwatch 1' (623 bytes)
+
+Current elevation:                       [21D00899 [ ] {32.41 deg}[21D00899 [ ] {32.41 deg}[21D00899 [ ] {32.41 deg}[21D00899 [ ] {32.41 deg}[21D00899 [ ] {32.41 deg}[21D00899 [ ] {32.41 deg}[21D00901 [ ] {32.53 deg}[21D00900 [ ] {32.47 deg}[21D00901 [ ] {32.53 deg}[21D00899 [ ] {32.41 deg}[21D00899 [ ] {32.41 deg}[21D00899 [ ] {32.41 deg}[21D00899 [ ] {32.41 deg}[21D00899 [ ] {32.41 deg}[21D00899 [ ] {32.41 deg}[21D00899 [ ] {32.41 deg}[21D00901 [ ] {32.53 deg}[21D00899 [ ] {32.41 deg}[21D00901 [ ] {32.53 deg}[21D00899 [ ] {32.41 deg}<CR>
+Average: 899.45, SD: 0.83, Max: 901, Min: 899<CR>
+<CR>
+GO><CR>
+

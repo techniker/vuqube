@@ -1,0 +1,79 @@
+1.07 pos start az=11744 el=(915, ' ', 33.38)..(890, ' ', 31.86) flag={' '}
+rf 2144..2146 mean 2145.6
+1.95 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+    rf 2145..2147 mean 2146.4
+2.84 'lnbh23 13' [0.02s] '\r\nFirst parameter not {0,3,4,8,9,l,h}.\r\n0=Off, 3=13V, 4=14V, 8=18V, 9=19V l=13V with tone, h=18V with tone.\r\n\r\r\nGO>\r\r\n'
+    rf 2145..2148 mean 2146.5
+3.75 'lnbh23 18' [0.02s] '\r\nFirst parameter not {0,3,4,8,9,l,h}.\r\n0=Off, 3=13V, 4=14V, 8=18V, 9=19V l=13V with tone, h=18V with tone.\r\n\r\r\nGO>\r\r\n'
+    rf 2145..2147 mean 2145.8
+4.65 'lnbh23 0' [0.02s] '\r\n\r\r\nGO>\r\r\n'
+    rf 862..1215 mean 964.0
+5.55 'lnbh23 1' [0.02s] '\r\nFirst parameter not {0,3,4,8,9,l,h}.\r\n0=Off, 3=13V, 4=14V, 8=18V, 9=19V l=13V with tone, h=18V with tone.\r\n\r\r\nGO>\r\r\n'
+    rf 846..1211 mean 951.3
+6.45 'lnbh23 2' [0.02s] '\r\nFirst parameter not {0,3,4,8,9,l,h}.\r\n0=Off, 3=13V, 4=14V, 8=18V, 9=19V l=13V with tone, h=18V with tone.\r\n\r\r\nGO>\r\r\n'
+    rf 865..1095 mean 949.1
+7.35 'lnbh23 13 0' [0.03s] '\r\nFirst parameter not {0,3,4,8,9,l,h}.\r\n0=Off, 3=13V, 4=14V, 8=18V, 9=19V l=13V with tone, h=18V with tone.\r\n\r\r\nGO>\r\r\n'
+    rf 845..1075 mean 925.5
+8.26 'lnbh23 13 1' [0.03s] '\r\nFirst parameter not {0,3,4,8,9,l,h}.\r\n0=Off, 3=13V, 4=14V, 8=18V, 9=19V l=13V with tone, h=18V with tone.\r\n\r\r\nGO>\r\r\n'
+    rf 845..1144 mean 938.2
+9.16 'lnbh23 18 0' [0.03s] '\r\nFirst parameter not {0,3,4,8,9,l,h}.\r\n0=Off, 3=13V, 4=14V, 8=18V, 9=19V l=13V with tone, h=18V with tone.\r\n\r\r\nGO>\r\r\n'
+    rf 853..1172 mean 992.4
+10.06 'lnbh23 18 1' [0.03s] '\r\nFirst parameter not {0,3,4,8,9,l,h}.\r\n0=Off, 3=13V, 4=14V, 8=18V, 9=19V l=13V with tone, h=18V with tone.\r\n\r\r\nGO>\r\r\n'
+    rf 828..1153 mean 955.0
+10.97 'lnbh23 0 0' [0.03s] '\r\n\r\r\nGO>\r\r\n'
+    rf 833..1114 mean 952.2
+11.87 'lnbh23 0 1' [0.03s] '\r\n\r\r\nGO>\r\r\n'
+    rf 875..1126 mean 950.5
+12.77 'lnbh23 1 0' [0.03s] '\r\nFirst parameter not {0,3,4,8,9,l,h}.\r\n0=Off, 3=13V, 4=14V, 8=18V, 9=19V l=13V with tone, h=18V with tone.\r\n\r\r\nGO>\r\r\n'
+    rf 942..1128 mean 1012.2
+13.68 'lnbh23 1 1' [0.03s] '\r\nFirst parameter not {0,3,4,8,9,l,h}.\r\n0=Off, 3=13V, 4=14V, 8=18V, 9=19V l=13V with tone, h=18V with tone.\r\n\r\r\nGO>\r\r\n'
+    rf 854..1105 mean 946.8
+14.58 'lnbh23' [0.02s] '\r\nLNB output set to 0 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+rf 885..1131 mean 958.6
+15.48 'dsqdebug' [0.02s] '\r\nDiseqc debug is off\r\r\n\r\r\nGO>\r\r\n'
+15.50 'lnbh23' [0.02s] '\r\nLNB output set to 0 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+pending b'\r\r\nGO>\r\r\n'
+16.03 'dsqdebug' [0.02s] '\r\nDiseqc debug is off\r\r\n\r\r\nGO>\r\r\n'
+17.11 pos end az=11744 el=(901, ' ', 32.53)..(894, ' ', 32.1) flag={' '}
+1.07 pos after hang az=11732 el=(906, ' ', 32.83)..(890, ' ', 31.86) flag={' '}
+1.07 'lnbh23' [0.02s] '\r\nLNB output set to 0 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+1.09 'ver' [0.02s] '\r\nFirmware: $Id: perosa.h 648 2013-03-24 15:22:28Z rudrava $\r\r\nCPLD: 2\r\r\n\r\r\nGO>\r\r\n'
+1.11 'nvramread' [0.03s] '\r\nPrinting current config data from RAM:\r\r\nsatelliteConfig             = 1\r\nelevCalibLowAngle           = 26.399999\r\nelevCalibHighAngle          = 44.599998\r\nstoredLocation[0].azimuth   = 11744\r\nstoredLocation[0].elevation = 879\r\nstoredLocation[0].data      = 0\r\nstoredLocation[1].azimuth   = 11982\r\nstoredLocation[1].elevation = 862\r\nstoredLocation[1].data      = 1\r\nstoredLocation[2].azimuth   = 8209\r\nstoredLocation[2].elevation = 1015\r\nstoredLocation[2].data      = 1\r\nstoredLocation[3].azimuth   = 3800\r\nstoredLocation[3].elevation = 1000\r\nstoredLocation[3].data      = 1\r\nlocationLat                 = 1000\r\nlocationLong                = 1000\r\n\r\r\nGO>\r\r\n'
+1.14 'lnbh23 8' [0.02s] '\r\n\r\r\nGO>\r\r\n'
+1.17 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+    rf 2151..2153 mean 2152.1
+2.07 'lnbh23 3' [0.02s] '\r\n\r\r\nGO>\r\r\n'
+2.09 'lnbh23' [0.02s] '\r\nLNB output set to 13 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+    rf 2151..2178 mean 2152.8
+2.99 'lnbh23 4' [0.02s] '\r\n\r\r\nGO>\r\r\n'
+3.01 'lnbh23' [0.02s] '\r\nLNB output set to 14 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+    rf 2150..2178 mean 2156.2
+3.91 'lnbh23 9' [0.02s] '\r\n\r\r\nGO>\r\r\n'
+3.93 'lnbh23' [0.02s] '\r\nLNB output set to 14 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+    rf 2150..2152 mean 2150.9
+4.83 'lnbh23 l' [0.02s] '\r\n\r\r\nGO>\r\r\n'
+4.86 'lnbh23' [0.02s] '\r\nLNB output set to 13 V\r\r\n Tone output is turned on\r\r\n\r\r\nGO>\r\r\n'
+    rf 2150..2152 mean 2150.9
+5.76 'lnbh23 h' [0.02s] '\r\n\r\r\nGO>\r\r\n'
+5.78 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned on\r\r\n\r\r\nGO>\r\r\n'
+    rf 2150..2152 mean 2150.9
+6.68 'lnbh23 8' [0.02s] '\r\n\r\r\nGO>\r\r\n'
+6.70 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+    rf 2150..2152 mean 2151.1
+7.60 'dsqdebug on' [0.03s] '\r\n\r\r\nGO>\r\r\n'
+7.93 'dsqdebug' [0.02s] '\r\nDiseqc debug is off\r\r\n\r\r\nGO>\r\r\n'
+8.25 'dsqdebug 1' [0.03s] '\r\n\r\r\nGO>\r\r\n'
+8.58 'dsqdebug' [0.02s] '\r\nDiseqc debug is on\r\r\n\r\r\nGO>\r\r\n'
+8.90 'lnbh23 l' [0.02s] '\r\n\r\r\nGO>\r\r\n'
+9.23 'lnbh23 8' [0.02s] '\r\n\r\r\nGO>\r\r\n'
+9.55 'dsqdebug off' [0.03s] '\r\n\r\r\nGO>\r\r\n'
+9.88 'dsqdebug' [0.02s] '\r\nDiseqc debug is off\r\r\n\r\r\nGO>\r\r\n'
+10.20 'dsqdebug 0' [0.03s] '\r\n\r\r\nGO>\r\r\n'
+10.53 'dsqdebug' [0.02s] '\r\nDiseqc debug is off\r\r\n\r\r\nGO>\r\r\n'
+10.85 'dsqdebug show' [0.03s] '\r\n\r\r\nGO>\r\r\n'
+10.88 'dsqdebug' [0.02s] '\r\nDiseqc debug is off\r\r\n\r\r\nGO>\r\r\n'
+10.91 'dsqdebug hide' [0.03s] '\r\n\r\r\nGO>\r\r\n'
+10.94 'dsqdebug' [0.02s] '\r\nDiseqc debug is off\r\r\n\r\r\nGO>\r\r\n'
+pending b'\r\r\nGO>\r\r\n'
+10.97 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+12.05 pos end az=11744 el=(916, ' ', 33.44)..(891, ' ', 31.92) flag={' '}

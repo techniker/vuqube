@@ -1,0 +1,39 @@
+[Unit]
+Description=Remote control for the VuQube satellite dish
+After=network.target
+
+[Service]
+User=vuqube
+Group=vuqube
+SupplementaryGroups=dialout
+Environment=PYTHONPATH=/opt/vuqube PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -P -m vuqube.cli serve
+Restart=on-failure
+RestartSec=5
+# Before it ends, the service stops a dish that is still moving.
+TimeoutStopSec=30
+
+StateDirectory=vuqube
+StateDirectoryMode=0700
+UMask=0077
+
+# Neither PrivateDevices nor DevicePolicy is set: both would hide a dish that is
+# plugged in later. The group dialout is what gives access to its port.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

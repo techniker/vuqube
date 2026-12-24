@@ -1,0 +1,38 @@
+# Upper elevation limit, measured in silence. Azimuth 82.
+# Per step: "elangle N", 2.5 s without any serial traffic, then five "elev" reads
+# with 0.2 s of silence before each; the median counts. If it is more than 1 deg
+# off: 1 s more silence and one more set. Still off: back to the last good angle.
+# deg = 0.06067 x count - 22.136
+0.12 'azangle 82' [0.02s] '\r\nDest Angle:   82    Dest Count:      11741\r\r\n\r\r\nGO>\r\r\n'
+0.15 'elangle 37' [0.03s] '\r\nDest Angle:   37    Dest Count:        975\r\r\n\r\r\nGO>\r\r\n'
+  target 37 reads [981, 983, 982, 980, 981] median 981 = 37.38 deg
+3.77 'elangle 42' [0.03s] '\r\nDest Angle:   42    Dest Count:       1057\r\r\n\r\r\nGO>\r\r\n'
+  target 42 reads [1061, 1062, 1062, 1062, 1063] median 1062 = 42.30 deg
+7.38 'elangle 44' [0.03s] '\r\nDest Angle:   44    Dest Count:       1090\r\r\n\r\r\nGO>\r\r\n'
+  target 44 reads [1092, 1096, 1090, 1090, 1090] median 1090 = 43.99 deg
+10.99 'elangle 46' [0.03s] '\r\nDest Angle:   46    Dest Count:       1123\r\r\n\r\r\nGO>\r\r\n'
+  target 46 reads [1112, 1106, 1107, 1107, 1108] median 1107 = 45.03 deg
+14.61 'elangle 48' [0.03s] '\r\nDest Angle:   48    Dest Count:       1156\r\r\n\r\r\nGO>\r\r\n'
+  target 48 reads [1107, 1107, 1104, 1107, 1107] median 1107 = 45.03 deg
+  second look [1107, 1107, 1107, 1106, 1104] median 1107 = 45.03 deg
+  DID NOT FOLLOW, retargeting to 46
+20.31 'elangle 46' [0.03s] '\r\nDest Angle:   46    Dest Count:       1123\r\r\n\r\r\nGO>\r\r\n'
+  after retreat [1107, 1106, 1106, 1106, 1106] median 1106 = 44.97 deg
+--- rest, with a check that the dish follows again
+0.13 'elangle 44' [0.03s] '\r\nDest Angle:   44    Dest Count:       1090\r\r\n\r\r\nGO>\r\r\n'
+  target 44 reads [1077, 1086, 1086, 1086, 1086] median 1086 = 43.75 deg
+3.75 'elangle 32' [0.03s] '\r\nDest Angle:   32    Dest Count:        892\r\r\n\r\r\nGO>\r\r\n'
+  target 32 reads [883, 884, 883, 884, 883] median 883 = 31.44 deg
+7.36 'azangle 82' [0.03s] '\r\nDest Angle:   82    Dest Count:      11741\r\r\n\r\r\nGO>\r\r\n'
+8.39 'nvramread' [0.03s] '\r\nPrinting current config data from RAM:\r\r\nsatelliteConfig             = 1\r\nelevCalibLowAngle           = 26.399999\r\nelevCalibHighAngle          = 44.599998\r\nstoredLocation[0].azimuth   = 11744\r\nstoredLocation[0].elevation = 879\r\nstoredLocation[0].data      = 0\r\nstoredLocation[1].azimuth   = 11982\r\nstoredLocation[1].elevation = 862\r\nstoredLocation[1].data      = 1\r\nstoredLocation[2].azimuth   = 8209\r\nstoredLocation[2].elevation = 1015\r\nstoredLocation[2].data      = 1\r\nstoredLocation[3].azimuth   = 3800\r\nstoredLocation[3].elevation = 1000\r\nstoredLocation[3].data      = 1\r\nlocationLat                 = 1000\r\nlocationLong                = 1000\r\n\r\r\nGO>\r\r\n'
+8.42 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+8.45 'dsqdebug' [0.02s] '\r\nDiseqc debug is off\r\r\n\r\r\nGO>\r\r\n'
+8.47 'azim' [0.02s] '\r\nCurrent heading:      11741 (083 deg.)\r\r\n\r\r\nGO>\r\r\n'
+final ([884, 885, 888, 883, 884], 884, 31.496280000000002)
+flag (885, '*', 31.56)
+--- final state
+([895, 893, 896, 901, 893], 895, 32.163650000000004)
+2.22 'azim' [0.02s] '\r\nCurrent heading:      11742 (082 deg.)\r\r\n\r\r\nGO>\r\r\n'
+2.24 'lnbh23' [0.02s] '\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+flags {' '}
+[893, 893, 893, 897, 893]

@@ -1,0 +1,19 @@
+az 275 dest  4724 got  4720 diff   -4  4.4s rf 2135
+az 195 dest  7633 got  7632 diff   -1  4.4s rf 2130
+az 115 dest 10541 got 10532 diff   -9  4.2s rf 2131
+az  82 dest 11741 got 11740 diff   -1  2.4s rf 2144
+el  27 dest   810 got   804 diff   -6  2.2s rf 2126
+el  22 dest   727 got   721 diff   -6  2.0s rf 2132
+el  17 dest   645 got   636 diff   -9  2.0s rf 2160
+29.93 'elangle 17' [0.02s] '\r\nDest Angle:   17    Dest Count:        645\r\r\n\r\r\nGO>\r\r\n'
+NOT FOLLOWING target 12 dest 563 hist [655, 631, 618, 606, 608, 606, 605, 609, 607, 607, 610, 607, 608, 615, 606, 607, 625, 607, 607, 603, 608, 614, 609, 596, 601, 600, 603, 609, 603, 607, 608, 608, 608, 607, 608, 608, 608, 605, 611, 616, 606, 609, 606, 606, 608, 608, 606, 608]
+34.01 pos after retreat az=11744 el=(658, '*', 17.79)..(638, '*', 16.57) flag={'*'}
+1.07 pos start az=11740 el=(895, ' ', 32.16)..(655, ' ', 17.6) flag={' '}
+el  22 dest   727 got   729 diff    2  2.2s rf 2130
+el  27 dest   810 got   804 diff   -6  2.0s rf 2126
+el  32 dest   892 got   897 diff    5  2.2s rf 2145
+el  37 dest   975 got   980 diff    5  2.2s rf 2170
+el  42 dest  1057 got  1062 diff    5  2.2s rf 2146
+13.90 'elangle 42' [0.02s] '\r\nDest Angle:   42    Dest Count:       1057\r\r\n\r\r\nGO>\r\r\n'
+NOT FOLLOWING target 47 dest 1140 hist [1055, 1068, 1080, 1089, 1098, 1108, 1116, 1113, 1114, 1111, 1114]
+17.98 pos after retreat az=11740 el=(1049, '*', 41.51)..(1054, '*', 41.81) flag={'*'}

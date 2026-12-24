@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vuqube"
+version = "0.1.0"
+description = "Remote control for the MaxView VuQube satellite dish"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Bjoern Heller" }]
+keywords = ["satellite", "dish", "vuqube", "maxview", "raspberry-pi", "mqtt"]
+requires-python = ">=3.13"
+dependencies = ["aiohttp", "paho-mqtt", "pyserial", "sgp4"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-xdist"]
+
+[project.scripts]
+vuqube = "vuqube.cli:main"
+
+[tool.setuptools]
+packages = ["vuqube"]
+
+[tool.setuptools.package-data]
+vuqube = ["satellites.json", "web/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

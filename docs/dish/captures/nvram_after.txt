@@ -1,0 +1,20 @@
+=== 'azangle 82' [0.03s]
+'\r\nDest Angle:   82    Dest Count:      11741\r\r\n\r\r\nGO>\r\r\n'
+=== 'elangle 32' [0.02s]
+'\r\nDest Angle:   32    Dest Count:        892\r\r\n\r\r\nGO>\r\r\n'
+=== 'nvramread' [0.03s]
+'\r\nPrinting current config data from RAM:\r\r\nsatelliteConfig             = 1\r\nelevCalibLowAngle           = 26.399999\r\nelevCalibHighAngle          = 44.599998\r\nstoredLocation[0].azimuth   = 11744\r\nstoredLocation[0].elevation = 879\r\nstoredLocation[0].data      = 0\r\nstoredLocation[1].azimuth   = 11982\r\nstoredLocation[1].elevation = 862\r\nstoredLocation[1].data      = 1\r\nstoredLocation[2].azimuth   = 8209\r\nstoredLocation[2].elevation = 1015\r\nstoredLocation[2].data      = 1\r\nstoredLocation[3].azimuth   = 3800\r\nstoredLocation[3].elevation = 1000\r\nstoredLocation[3].data      = 1\r\nlocationLat                 = 1000\r\nlocationLong                = 1000\r\n\r\r\nGO>\r\r\n'
+=== 'lnbh23' [0.02s]
+'\r\nLNB output set to 18 V\r\r\n Tone output is turned off\r\r\n\r\r\nGO>\r\r\n'
+=== 'dsqdebug' [0.02s]
+'\r\nDiseqc debug is off\r\r\n\r\r\nGO>\r\r\n'
+=== 'bsend' [0.06s]
+'\r\n\r\r\nGO>\r\r\n'
+=== 'azimwatch 1' [1.03s]
+'\r\nCurrent azimuth:                    \x1b[19D11742 [ ] {082 deg}\x1b[19D11742 [ ] {082 deg}\x1b[19D11742 [ ] {082 deg}\x1b[19D11741 [ ] {083 deg}\x1b[19D11742 [ ] {082 deg}\x1b[19D11743 [ ] {082 deg}\x1b[19D11741 [ ] {083 deg}\x1b[19D11741 [ ] {083 deg}\x1b[19D11742 [ ] {082 deg}\x1b[19D11742 [ ] {082 deg}\x1b[19D11743 [ ] {082 deg}\x1b[19D11742 [ ] {082 deg}\x1b[19D11742 [ ] {082 deg}\x1b[19D11742 [ ] {082 deg}\x1b[19D11742 [ ] {082 deg}\x1b[19D11742 [ ] {082 deg}\x1b[19D11741 [ ] {083 deg}\x1b[19D11742 [ ] {082 deg}\x1b[19D11742 [ ] {082 deg}\x1b[19D11742 [ ] {082 deg}\r\r\nAverage: 11741.90, SD: 0.55, Max: 11743, Min: 11741\r\r\n\r\r\nGO>\r\r\n'
+=== 'elevwatch 1' [1.03s]
+'\r\nCurrent elevation:                       \x1b[21D00894 [ ] {32.10 deg}\x1b[21D00901 [ ] {32.53 deg}\x1b[21D00899 [ ] {32.41 deg}\x1b[21D00896 [ ] {32.22 deg}\x1b[21D00894 [ ] {32.10 deg}\x1b[21D00892 [ ] {31.98 deg}\x1b[21D00891 [ ] {31.92 deg}\x1b[21D00891 [ ] {31.92 deg}\x1b[21D00891 [ ] {31.92 deg}\x1b[21D00891 [ ] {31.92 deg}\x1b[21D00893 [ ] {32.04 deg}\x1b[21D00893 [ ] {32.04 deg}\x1b[21D00895 [ ] {32.16 deg}\x1b[21D00894 [ ] {32.10 deg}\x1b[21D00892 [ ] {31.98 deg}\x1b[21D00892 [ ] {31.98 deg}\x1b[21D00891 [ ] {31.92 deg}\x1b[21D00891 [ ] {31.92 deg}\x1b[21D00891 [ ] {31.92 deg}\x1b[21D00891 [ ] {31.92 deg}\r\r\nAverage: 893.15, SD: 2.81, Max: 901, Min: 891\r\r\n\r\r\nGO>\r\r\n'
+=== 'elev' [0.02s]
+'\r\nCurrent elevation: 0896\r\r\n\r\r\nGO>\r\r\n'
+=== 'azim' [0.02s]
+'\r\nCurrent heading:      11743 (082 deg.)\r\r\n\r\r\nGO>\r\r\n'

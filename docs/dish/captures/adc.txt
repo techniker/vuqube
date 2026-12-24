@@ -1,0 +1,36 @@
+PENDING b''
+CLEAR b'\r\r\nGO>\r\r\n'
+=== 'adctest 0' (23 bytes)
+
+Ch0 = 1556
+<CR>
+GO><CR>
+
+=== 'adctest 1' (23 bytes)
+
+Ch1 = 2938
+<CR>
+GO><CR>
+
+=== 'adctest 2' (23 bytes)
+
+Ch2 = 2152
+<CR>
+GO><CR>
+
+=== 'adctest 3' (20 bytes)
+
+Ch3 = 0
+<CR>
+GO><CR>
+
+=== 'rfwatch 1' (218 bytes)
+
+Current rfss:           [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2151 [5D2152 [5D2151 [5D2152 [5D2151 [5D2152 [5D2151 [5D2152 [5D2152 [5D2153 [5D2152 [5D2152 [5D2151 <CR>
+<CR>
+GO><CR>
+
+
+real	0m7.030s
+user	0m0.351s
+sys	0m0.064s

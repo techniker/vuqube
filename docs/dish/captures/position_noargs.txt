@@ -1,0 +1,9 @@
+1.07 pos start az=11736 el=(928, ' ', 34.17)..(900, ' ', 32.47) flag={' '}
+1.07 'elev' [0.02s] '\r\nCurrent elevation: 0902\r\r\n\r\r\nGO>\r\r\n'
+az quick 11744 11736
+2.34 pos check az=11740 el=(934, ' ', 34.53)..(900, ' ', 32.47) flag={' '}
+3.40 pos check az=11736 el=(912, ' ', 33.19)..(904, ' ', 32.71) flag={' '}
+3.40 'azim' [0.02s] '\r\nCurrent heading:      11736 (083 deg.)\r\r\n\r\r\nGO>\r\r\n'
+az quick 11736 11740
+4.67 pos check az=11744 el=(931, ' ', 34.35)..(900, ' ', 32.47) flag={' '}
+5.72 pos check az=11736 el=(912, ' ', 33.19)..(899, ' ', 32.41) flag={' '}

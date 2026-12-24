@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>VuQube dish control</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header id="bar">
+  <h1>VuQube</h1>
+  <dl id="readouts">
+    <div><dt>Link</dt><dd id="r-link">--</dd></div>
+    <div><dt>State</dt><dd id="r-state">--</dd></div>
+    <div><dt id="r-az-label">Azimuth, dish</dt><dd id="r-az" class="num">---.-</dd></div>
+    <div><dt>Elevation</dt><dd id="r-el" class="num">--.-</dd></div>
+    <div class="wide"><dt>RF level</dt><dd id="r-rf" class="num">----</dd></div>
+  </dl>
+  <button id="stop" type="button" aria-keyshortcuts="Escape">
+    <strong>STOP</strong><span>Esc</span>
+  </button>
+</header>
+
+<div id="alerts">
+  <section id="unstopped" class="alert danger" role="alert" hidden>
+    <h2>CUT THE POWER</h2>
+    <div id="unstopped-text"></div>
+    <button id="unstopped-off" type="button" class="danger" hidden>Emergency off</button>
+  </section>
+  <section id="fault" class="alert fault" role="alert" hidden>
+    <h2>Fault</h2><p id="fault-text"></p>
+    <button id="ack" type="button">Acknowledge</button>
+  </section>
+  <section id="stop-result" class="alert stopres" role="status" hidden>
+    <p id="stop-text"></p>
+    <button id="stop-close" type="button">Dismiss</button>
+  </section>
+  <p id="notice" class="alert quiet" role="status" hidden></p>
+  <p id="off-target" class="alert quiet" role="status" hidden></p>
+  <p id="warnings" class="alert quiet" hidden></p>
+</div>
+
+<nav aria-label="Views">
+  <a href="#operate">Operate</a>
+  <a href="#scan">Scan</a>
+  <a href="#satellites">Satellites</a>
+  <a href="#scene">3D</a>
+  <a href="#placing">Placing</a>
+  <a href="#imu">IMU</a>
+  <a href="#receiver">Receiver</a>
+  <a href="#config">Config</a>
+  <a href="#service">Service</a>
+  <p id="hardstop"></p>
+</nav>
+
+<main>
+  <section id="v-operate" class="view" aria-label="Operate">
+    <div class="col">
+      <div class="panel instruments" id="instruments">
+        <div class="phead">
+          <h2 id="frame-title">Azimuth in the dish frame</h2>
+          <div class="seg" role="group" aria-label="Azimuth frame">
+            <button type="button" data-frame="dish">Dish</button>
+            <button type="button" data-frame="compass">Compass</button>
+          </div>
+        </div>
+        <div class="scopes">
+          <figure>
+            <canvas id="ring" role="img" aria-label="Azimuth ring"></canvas>
+            <figcaption><span id="ring-note"></span><span id="ring-sat"></span></figcaption>
+          </figure>
+          <figure>
+            <canvas id="arc" role="img" aria-label="Elevation arc"></canvas>
+            <figcaption>Elevation, seen from the side. Hatched: outside the limits.</figcaption>
+          </figure>
+        </div>
+        <div class="linklost" hidden><strong>LINK LOST</strong><span></span></div>
+      </div>
+      <div class="panel" id="trace-panel">
+        <div class="phead"><h2>RF level, last 3 minutes</h2><output id="trace-read" class="num"></output></div>
+        <canvas id="trace" role="img" aria-label="RF level over time"></canvas>
+        <div class="linklost" hidden><strong>LINK LOST</strong><span></span></div>
+      </div>
+    </div>
+    <div class="col side">
+      <form class="panel" id="goto">
+        <h2>Go to</h2>
+        <div class="fields">
+          <label><span id="goto-az-label">Azimuth, dish</span>
+            <span class="unit"><input name="az" type="number" step="1" inputmode="numeric"><i>deg</i></span></label>
+          <label><span>Elevation</span>
+            <span class="unit"><input name="el" type="number" step="1" inputmode="numeric"><i>deg</i></span></label>
+        </div>
+        <p class="hint" id="goto-hint"></p>
+        <button class="primary">Move the dish</button>
+        <output class="msg"></output>
+      </form>
+      <div class="panel" id="nudge">
+        <h2>Nudge</h2>
+        <div class="pad">
+          <button type="button" data-axis="el" data-dir="up">Up</button>
+          <button type="button" data-axis="az" data-dir="ccw">Left<small>ccw</small></button>
+          <button type="button" data-axis="az" data-dir="cw">Right<small>cw</small></button>
+          <button type="button" data-axis="el" data-dir="down">Down</button>
+        </div>
+        <p class="hint">Seen from above. One step is uneven, about 0.1 to 0.5 deg.</p>
+        <output class="msg"></output>
+      </div>
+      <div class="panel">
+        <h2>Dish and LNB</h2>
+        <dl class="data" id="dishdata"></dl>
+      </div>
+      <div class="panel" id="real" hidden>
+        <h2>Real orientation, measured</h2>
+        <dl class="data" id="realdata"></dl>
+        <p class="hint" id="real-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-scan" class="view" aria-label="Scan" hidden>
+    <div class="col">
+      <div class="panel" id="heat-panel">
+        <div class="phead">
+          <h2 id="heat-title">No scan selected</h2>
+          <div class="tools">
+            <div class="seg" role="group" aria-label="Map extent">
+              <button type="button" data-extent="scan">Scan area</button>
+              <button type="button" data-extent="sky">Full sky</button>
+            </div>
+            <button type="button" id="png">Save PNG</button>
+            <a id="csv" class="button" download hidden>Save CSV</a>
+          </div>
+        </div>
+        <canvas id="heat" tabindex="0" role="application" aria-label="Sky map, azimuth against elevation. Arrow keys move the cursor, Enter picks a position."></canvas>
+        <div class="heatfoot">
+          <output id="heat-read" class="num"></output>
+          <div id="heat-confirm" hidden>
+            <span class="num"></span>
+            <button type="button" class="primary" id="heat-go">Point the dish here</button>
+            <button type="button" id="heat-no">Cancel</button>
+          </div>
+        </div>
+        <div class="range">
+          <label>Colours <select id="cmap"></select></label>
+          <label>Low <input id="lo" type="number" step="1"></label>
+          <label>High <input id="hi" type="number" step="1"></label>
+          <button type="button" id="autorange">Fit to data</button>
+          <span class="hint">Drag on the map to select a region. Click to pick a position.</span>
+        </div>
+        <output class="msg" id="heat-msg"></output>
+      </div>
+      <div class="panel" id="progress" hidden>
+        <div class="phead"><h2 id="prog-title"></h2>
+          <div class="tools">
+            <button type="button" id="scan-pause">Pause</button>
+            <button type="button" id="scan-resume">Resume</button>
+            <button type="button" id="scan-cancel">Cancel scan</button>
+          </div></div>
+        <progress id="prog" max="1" value="0"></progress>
+        <p class="hint num" id="prog-text"></p>
+        <output class="msg"></output>
+      </div>
+      <div class="panel"><h2>Recorded scans</h2><div class="tablewrap" id="history"></div><output class="msg" id="history-msg"></output></div>
+    </div>
+    <div class="col side">
+      <form class="panel" id="scanform">
+        <h2>New sky scan</h2>
+        <div class="fields">
+          <label class="full"><span>Mode</span><select name="mode">
+            <option value="fast">Fast: read while sweeping</option>
+            <option value="precise">Precise: stop at each point</option></select></label>
+          <label><span class="azl">Azimuth from</span><span class="unit"><input name="az_min" type="number" step="any" required><i>deg</i></span></label>
+          <label><span class="azl">Azimuth to</span><span class="unit"><input name="az_max" type="number" step="any" required><i>deg</i></span></label>
+          <label><span>Elevation from</span><span class="unit"><input name="el_min" type="number" step="any" required><i>deg</i></span></label>
+          <label><span>Elevation to</span><span class="unit"><input name="el_max" type="number" step="any" required><i>deg</i></span></label>
+          <label><span>Elevation step</span><span class="unit"><input name="el_step" type="number" step="any" required><i>deg</i></span></label>
+          <label class="precise"><span>Azimuth step</span><span class="unit"><input name="az_step" type="number" step="any" required><i>deg</i></span></label>
+          <label class="precise"><span>Settle time</span><span class="unit"><input name="settle_s" type="number" step="any" required><i>s</i></span></label>
+          <label class="precise"><span>Samples per point</span><input name="samples" type="number" step="1" required></label>
+        </div>
+        <p class="hint">Scan azimuths are always in the dish frame.</p>
+        <button type="button" id="fullsky">Select the full reachable sky</button>
+        <p class="estimate">Estimated time <b class="num" id="estimate">--</b></p>
+        <button class="primary">Start scan</button>
+        <output class="msg"></output>
+      </form>
+      <div class="panel" id="satscan">
+        <h2>Satellite scan</h2>
+        <div id="satscan-body"></div>
+        <output class="msg"></output>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-satellites" class="view" aria-label="Satellites" hidden>
+    <div class="phead">
+      <div class="seg" role="group" aria-label="Kind of satellite">
+        <button type="button" data-part="tv">TV satellites</button>
+        <button type="button" data-part="track">Tracking</button>
+      </div>
+    </div>
+    <div id="sat-problem" class="panel" role="status" hidden></div>
+
+    <div id="sat-tv" class="view">
+      <div class="col">
+        <div class="panel" id="tv-map" hidden>
+          <div class="phead"><h2>RF level around the satellite</h2><output id="tv-read" class="num"></output></div>
+          <canvas id="tv-heat" role="img" aria-label="Map of the small scan"></canvas>
+          <p class="hint">Circle: where the dish points. Amber cross: the peak.</p>
+        </div>
+        <div class="panel">
+          <div class="phead"><h2>TV satellites</h2>
+            <input id="tv-filter" type="search" placeholder="Filter by name or position" aria-label="Filter by name or position" autocomplete="off"></div>
+          <p class="hint" id="tv-list-problem" hidden></p>
+          <div class="tablewrap" id="tv-list"></div>
+        </div>
+      </div>
+      <div class="col side">
+        <form class="panel" id="tv-form">
+          <h2>Lock onto</h2>
+          <p id="tv-chosen" class="chosen"></p>
+          <div class="fields">
+            <label><span>LNB voltage</span><select name="volts"><option value="">Automatic</option><option value="13">13 V</option><option value="18">18 V</option></select></label>
+            <label><span>22 kHz tone</span><select name="tone"><option value="">Automatic</option><option value="off">Off</option><option value="on">On</option></select></label>
+          </div>
+          <p class="hint" id="tv-setup"></p>
+          <button class="primary" id="tv-lock">Scan and lock</button>
+          <button type="button" id="tv-cancel" hidden>Cancel</button>
+          <output class="msg" id="tv-msg"></output>
+          <p class="hint">Scans a small area, then points at the peak nearest to the expected position. The satellite is identified by position only.</p>
+        </form>
+        <div class="panel">
+          <h2>Lock</h2>
+          <p id="tv-state" class="bigstate" role="status"></p>
+          <p id="tv-others" class="act" hidden></p>
+          <progress id="tv-prog" max="1" value="0" aria-label="Progress of the scan" hidden></progress>
+          <p class="hint" id="tv-message"></p>
+          <dl class="data" id="tv-facts"></dl>
+          <div id="tv-refine" hidden><p class="act"></p><button type="button">Use this offset</button></div>
+          <output class="msg" id="tv-refine-msg"></output>
+          <p class="hint" id="tv-unconfirmed" hidden>The receiver does not confirm reception.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="sat-track" class="view" hidden>
+      <div class="col">
+        <div class="panel">
+          <h2>Find a satellite</h2>
+          <form id="track-find"><label for="track-q" class="vh">Name or catalogue number</label>
+            <input id="track-q" name="q" type="search" placeholder="Name or catalogue number" autocomplete="off" spellcheck="false">
+            <button class="primary">Search</button></form>
+          <div class="tools" id="groups-list" role="group" aria-label="Groups"></div>
+          <output class="msg" id="track-find-msg"></output>
+          <div class="tablewrap" id="track-results"></div>
+        </div>
+        <div class="panel" id="track-panel" hidden>
+          <h2 id="track-name"></h2>
+          <p class="num" id="track-now"></p>
+          <div class="passes">
+            <figure><canvas id="sky" role="img" aria-label="Sky plot of the chosen pass"></canvas><figcaption id="sky-note"></figcaption></figure>
+            <div>
+              <h2>Passes in the next 24 hours</h2>
+              <div class="tablewrap" id="pass-list"></div>
+              <output class="msg" id="pass-msg"></output>
+              <p class="hint" id="sat-zone"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col side">
+        <div class="panel">
+          <h2>Tracking</h2>
+          <p id="track-state" class="bigstate" role="status"></p>
+          <p id="track-count" class="bigstate num" hidden></p>
+          <p class="hint" id="track-message"></p>
+          <dl class="data" id="track-facts"></dl>
+          <p id="track-pick" class="chosen"></p>
+          <p id="track-why" class="hint" hidden></p>
+          <button type="button" class="primary" id="track-start">Track</button>
+          <button type="button" id="track-stop" hidden>Stop tracking</button>
+          <output class="msg" id="track-msg"></output>
+          <p class="hint">Most low orbit satellites do not transmit in Ku band: tracking points the dish, but does not promise a signal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-scene" class="view" aria-label="3D" hidden>
+    <div class="col">
+      <div id="scene-problem" class="panel problem" role="status" hidden></div>
+      <div class="panel" id="scene-panel">
+        <div class="phead">
+          <div class="seg" role="group" aria-label="Camera">
+            <button type="button" data-cam="orbit">Dish and sky</button>
+            <button type="button" data-cam="boresight">Boresight</button>
+          </div>
+          <div class="tools">
+            <button type="button" id="scene-out" aria-label="Zoom out">-</button>
+            <button type="button" id="scene-in" aria-label="Zoom in">+</button>
+            <button type="button" id="scene-reset">Reset view</button>
+          </div>
+        </div>
+        <div id="stage">
+          <canvas id="dome" tabindex="0" role="application" aria-label="The dish and its sky in 3D"></canvas>
+          <canvas id="scene-text" aria-hidden="true"></canvas>
+          <p id="scene-none" hidden>This browser offers no WebGL, so there is no picture. The numbers are live.</p>
+        </div>
+        <p class="hint" id="scene-help"></p>
+        <div class="linklost" hidden><strong>LINK LOST</strong><span></span></div>
+      </div>
+    </div>
+    <div class="col side">
+      <div class="panel">
+        <h2>Boresight, compass az / el</h2>
+        <p id="sc-now" class="bigstate num"></p>
+        <p id="sc-old" class="hint"></p>
+        <h2>Target, compass az / el</h2>
+        <p id="sc-target" class="bigstate num"></p>
+        <p id="sc-name" class="hint"></p>
+        <dl class="data" id="sc-facts"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-placing" class="view" aria-label="Placing" hidden>
+    <div class="col">
+      <div class="panel" id="place-order">
+        <p id="place-do" role="status"></p>
+        <p id="place-why"></p>
+        <p id="place-live" class="hint"></p>
+      </div>
+      <div id="place-problem" class="panel problem" role="status" hidden></div>
+      <div class="panel" id="place-panel">
+        <div class="phead">
+          <label class="pick"><span>Keep free</span><select id="place-target"><option value="">All satellites</option></select></label>
+          <div class="seg" role="group" aria-label="Which way is up">
+            <button type="button" data-up="north">North up</button>
+            <button type="button" data-up="unit">Unit up</button>
+          </div>
+        </div>
+        <canvas id="place-map" role="img" aria-label="The unit from above with its dead zone and the satellites"></canvas>
+        <p class="hint">Hatched: dead zone. Filled dots: satellites within reach. Hollow: not within reach. Green line: where the dish points. Amber: where the dead zone should go.</p>
+        <div class="linklost" hidden><strong>LINK LOST</strong><span></span></div>
+      </div>
+    </div>
+    <div class="col side">
+      <div class="panel">
+        <h2>Spirit level</h2>
+        <p id="level-do" class="bigstate" role="status"></p>
+        <p id="level-why" class="hint"></p>
+        <canvas id="level" role="img" aria-label="Spirit level of the base"></canvas>
+        <p class="hint">Seen from above, turned like the map.</p>
+      </div>
+      <div class="panel"><h2>Placement</h2><dl class="data" id="place-facts"></dl></div>
+    </div>
+  </section>
+
+  <section id="v-imu" class="view" aria-label="IMU" hidden>
+    <div class="col">
+      <div id="imu-problem" class="panel problem" role="status" hidden></div>
+      <div class="panel">
+        <div class="imu-dials">
+          <figure>
+            <div class="phead"><h2>Attitude</h2><output id="att-read" class="num"></output></div>
+            <canvas id="attitude" role="img" aria-label="Attitude indicator"></canvas>
+          </figure>
+          <figure>
+            <div class="phead"><h2>Heading</h2><output id="rose-read" class="num"></output></div>
+            <canvas id="rose" role="img" aria-label="Heading"></canvas>
+            <figcaption>Green: boresight, true north. Dashed: compass of the sensor, magnetic north, right only at rest. White: filter of the sensor, smooth while moving; magnetic north, true north once GNSS has a position. Motors and steel disturb the compass.</figcaption>
+          </figure>
+        </div>
+        <div class="linklost" hidden><strong>LINK LOST</strong><span></span></div>
+      </div>
+      <div class="panel strips">
+        <div class="phead"><h2>Turn rate</h2><output id="gyr-read" class="num axes"></output></div>
+        <canvas id="gyr-strip" role="img" aria-label="Turn rate over time"></canvas>
+        <div class="phead"><h2>Acceleration</h2><output id="acc-read" class="num axes"></output></div>
+        <canvas id="acc-strip" role="img" aria-label="Acceleration over time"></canvas>
+        <div class="phead"><h2>Magnetic field</h2><output id="mag-read" class="num axes"></output></div>
+        <canvas id="mag-strip" role="img" aria-label="Magnetic field over time"></canvas>
+        <p class="hint">Axes of the dish: x where it looks, y left, z up. The mounting angles under Config are taken into account. The field is relative, about 1 where nothing disturbs it.</p>
+      </div>
+    </div>
+    <div class="col side">
+      <div class="panel">
+        <h2>Orientation</h2>
+        <dl class="data" id="imu-orientation"></dl>
+        <p id="run-state" class="bigstate" role="status" hidden></p>
+        <progress id="run-prog" max="1" value="0" aria-label="Progress of the orientation run" hidden></progress>
+        <p class="hint" id="run-text"></p>
+        <button type="button" class="primary" id="run-start">Orientation run</button>
+        <button type="button" id="run-full">Full calibration</button>
+        <button type="button" id="run-cancel" hidden>Cancel</button>
+        <output class="msg" id="run-msg"></output>
+        <p class="hint">Turns the dish over its whole travel and measures the disturbance of the compass and the tilt of the base. The full calibration does so at three elevations and corrects the compass for good; it takes about three minutes. Repeat it when something at the reflector was changed.</p>
+        <div id="refine" hidden><p class="act" id="refine-text"></p><button type="button" id="refine-go">Use this offset</button></div>
+      </div>
+      <div class="panel">
+        <h2>GNSS</h2>
+        <dl class="data" id="gnss-data"></dl>
+        <p class="act" id="site-note"></p>
+        <canvas id="cn0" role="img" aria-label="Signal strength of the navigation satellites"></canvas>
+        <p class="hint" id="cn0-note"></p>
+      </div>
+      <div class="panel">
+        <h2>Motion sensor</h2>
+        <p id="imu-link" class="bigstate"></p>
+        <p id="imu-error" class="hint"></p>
+        <dl class="data" id="imu-device"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-receiver" class="view" aria-label="Receiver" hidden>
+    <div class="col">
+      <div class="panel" id="tunerpanel">
+        <h2>Tuner</h2>
+        <p id="tuner-state" class="bigstate"></p>
+        <p class="hint" id="tuner-text"></p>
+        <button type="button" id="tuner-ask">Ask the tuner</button>
+        <output class="msg"></output>
+      </div>
+      <form class="panel" id="tune">
+        <h2>Tune</h2>
+        <div class="fields">
+          <label><span>Tuner frequency</span><span class="unit"><input name="mhz" type="number" step="1" min="950" max="2150" required><i>MHz</i></span></label>
+          <label><span>Symbol rate</span><span class="unit"><input name="sr" type="number" step="1" min="1" required><i>kbit/s</i></span></label>
+          <label><span>Standard</span><select name="std"><option value="2">DVB-S</option><option value="3">DVB-S2</option><option value="6">DSS</option></select></label>
+          <label><span>LNB supply</span><select name="pol"><option value="0">18 V</option><option value="1">13 V</option><option value="2">18 V with tone</option><option value="3">13 V with tone</option></select></label>
+        </div>
+        <button class="primary">Tune</button>
+        <p class="hint">The dish does not report whether the tuner has locked. Tuning also sets the LNB supply.</p>
+        <output class="msg"></output>
+      </form>
+    </div>
+    <div class="col side">
+      <form class="panel" id="lnb">
+        <h2>LNB supply</h2>
+        <dl class="data" id="lnbdata"></dl>
+        <div class="fields">
+          <label><span>Voltage</span><select name="volts"><option value="0">Off</option><option value="13">13 V</option><option value="14">14 V</option><option value="18">18 V</option></select></label>
+          <label class="check"><input name="tone" type="checkbox"><span>22 kHz tone</span></label>
+        </div>
+        <button class="primary">Set LNB supply</button>
+        <p class="hint">Shown as set, not measured. The tone needs 13 or 18 V.</p>
+        <output class="msg"></output>
+      </form>
+    </div>
+  </section>
+
+  <section id="v-config" class="view" aria-label="Config" hidden>
+    <form id="configform" novalidate>
+      <div id="groups"></div>
+      <div id="savebar"><span id="dirty">No changes</span>
+        <button type="button" id="revert">Discard changes</button>
+        <button class="primary" id="save">Save changes</button>
+        <output class="msg"></output></div>
+    </form>
+  </section>
+
+  <section id="v-service" class="view" aria-label="Service" hidden>
+    <div class="col">
+      <div class="panel grow">
+        <h2>Raw console</h2>
+        <div id="console" class="log" role="log" tabindex="0" aria-label="Console traffic"></div>
+        <form id="raw"><label for="rawtext" class="vh">Command</label>
+          <input id="rawtext" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Command, for example: help">
+          <button class="primary">Send</button></form>
+        <output class="msg"></output>
+        <p class="hint">Limits apply here too. Commands that write to the dish need the service unlock.</p>
+      </div>
+      <div class="panel">
+        <div class="phead"><h2>Stored settings of the dish (NVRAM)</h2>
+          <div class="tools"><button type="button" id="nv-read">Read</button><button type="button" id="nv-save" disabled>Save as file</button></div></div>
+        <pre id="nvram">Not read yet.</pre>
+        <output class="msg" id="nv-msg"></output>
+      </div>
+    </div>
+    <div class="col side">
+      <div class="panel" id="lockpanel">
+        <h2>Service unlock</h2>
+        <p id="lockstate" class="bigstate"></p>
+        <p class="hint">Unlocking first saves a backup of the NVRAM on the service. Writing wrong values can lose the factory calibration.</p>
+        <button type="button" id="unlock">Unlock</button>
+        <button type="button" id="lock" hidden>Lock now</button>
+        <output class="msg"></output>
+      </div>
+      <div class="panel" id="powerpanel">
+        <h2>Dish power</h2>
+        <p class="hint" id="power-text"></p>
+        <button type="button" class="danger" id="poweroff" hidden>Emergency off</button>
+        <output class="msg"></output>
+      </div>
+      <div class="panel"><h2>Faults</h2><dl class="data" id="faultdata"></dl></div>
+    </div>
+  </section>
+</main>
+
+<section id="eventlog" aria-label="Event log"><h2>Events</h2><div id="events" class="log" role="log" tabindex="0"></div></section>
+
+<div id="login" hidden>
+  <form class="panel" aria-labelledby="login-h">
+    <h2 id="login-h">Sign in to dish control</h2>
+    <label><span>Access token</span><input name="token" type="password" autocomplete="current-password" required></label>
+    <button class="primary">Sign in</button>
+    <output class="msg"></output>
+  </form>
+</div>
+</body>
+</html>
